@@ -1,0 +1,8 @@
+X_train_shape: (600, 63)
+X_val_shape: (100, 63)
+X_test_shape: (100, 63)
+y_train_shape: (600,)
+y_val_shape: (100,)
+y_test_shape: (100,)
+num_classes: 5
+feature_dim: 63

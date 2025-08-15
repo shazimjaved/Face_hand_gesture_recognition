@@ -1,0 +1,11 @@
+{
+  "class_names": [
+    "neutral",
+    "smile",
+    "frown",
+    "wink_left",
+    "wink_right",
+    "mouth_open"
+  ],
+  "num_classes": 6
+}

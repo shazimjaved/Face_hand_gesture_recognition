@@ -1,0 +1,156 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# celery beat schedule file
+celerybeat-schedule
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Large Data Files (Exclude from GitHub)
+data/
+face_data/
+enhanced_face_data/
+processed_data/*.npy
+processed_face_data/*.npy
+
+# Model Files (Keep structure but exclude large files)
+models/*.h5
+models/*.keras
+models/logs/
+face_models/*.h5
+enhanced_face_models/*.h5
+improved_face_models/*.h5
+
+# Generated Images and Assets
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tiff
+assets/
+gesture_capture_*.jpg
+
+# Training History and Plots
+*.png
+training_history.png
+confusion_matrix.png
+data_distribution.png
+face_training_history.png
+face_confusion_matrix.png
+face_data_distribution.png
+
+# Temporary Files
+*.tmp
+*.temp
+*.log
+*.out
+
+# IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# TensorFlow
+*.ckpt
+*.pb
+*.tflite
+
+# MediaPipe
+*.tflite
+
+# Large Model Files (if any)
+*.pkl
+*.pickle
+*.joblib
+
+# Documentation builds
+docs/_build/
+docs/build/
+
+# Backup files
+*.bak
+*.backup
+*.old

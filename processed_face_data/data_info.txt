@@ -1,0 +1,18 @@
+Face Gesture Dataset Information
+=======================
+
+Total samples: 600
+Input shape: 1404 (flattened landmarks)
+Number of classes: 6
+
+Train set: 360 samples
+Validation set: 120 samples
+Test set: 120 samples
+
+Classes:
+  0: neutral (train: 60, val: 20, test: 20)
+  1: smile (train: 60, val: 20, test: 20)
+  2: frown (train: 60, val: 20, test: 20)
+  3: wink_left (train: 60, val: 20, test: 20)
+  4: wink_right (train: 60, val: 20, test: 20)
+  5: mouth_open (train: 60, val: 20, test: 20)
