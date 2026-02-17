@@ -22,7 +22,7 @@ A real-time, high-performance gesture recognition system that combines hand and 
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/Asadrammy/Face_hand_gesture_recognition.git
+   git clone https://github.com/shazimjaved/Face_hand_gesture_recognition.git
    cd Face_hand_gesture_recognition
    ```
 
@@ -151,8 +151,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Contact
 
-- **GitHub**: [@Asadrammy](https://github.com/Asadrammy)
-- **Repository**: [Face_hand_gesture_recognition](https://github.com/Asadrammy/Face_hand_gesture_recognition.git)
+- **GitHub**: [@shazimjaved](https://github.com/Asadrammy)
+- **Repository**: [Face_hand_gesture_recognition](https://github.com/shazimjaved/Face_hand_gesture_recognition.git)
 
 ## 📈 Performance Metrics
 

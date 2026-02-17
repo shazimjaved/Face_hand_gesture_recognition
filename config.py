@@ -1,8 +1,3 @@
-"""
-Configuration file for Hand Gesture Recognition System
-
-This file contains all the configurable parameters for the system.
-"""
 
 # Camera settings
 CAMERA_WIDTH = 640
