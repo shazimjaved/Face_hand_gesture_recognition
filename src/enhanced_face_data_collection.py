@@ -69,18 +69,22 @@ class EnhancedFaceGestureDataCollector:
         if landmarks is None:
             return False
         
-        # Check shape
-        if landmarks.shape != (478, 3):
+        # Check shape - accept both 468 (without iris) and 478 (with iris) landmarks
+        if landmarks.shape not in [(468, 3), (478, 3)]:
             return False
         
         # Check for NaN or infinite values
         if np.any(np.isnan(landmarks)) or np.any(np.isinf(landmarks)):
             return False
         
-        # Check face size (distance between eyes) - Very flexible
+        # Check face size (distance between eyes in pixels)
         left_eye = landmarks[33]  # Left eye center
         right_eye = landmarks[263]  # Right eye center
-        eye_distance = np.linalg.norm(left_eye[:2] - right_eye[:2])
+        
+        # Convert to pixel coordinates
+        left_eye_px = left_eye[:2] * np.array([config.CAMERA_WIDTH, config.CAMERA_HEIGHT])
+        right_eye_px = right_eye[:2] * np.array([config.CAMERA_WIDTH, config.CAMERA_HEIGHT])
+        eye_distance = np.linalg.norm(left_eye_px - right_eye_px)
         
         # Very reduced minimum face size requirement
         if eye_distance < 10:  # Reduced from 50 to 10
@@ -88,8 +92,9 @@ class EnhancedFaceGestureDataCollector:
         
         # Check if face is reasonably centered - Very flexible
         face_center = np.mean(landmarks[:, :2], axis=0)
+        face_center_px = face_center * np.array([config.CAMERA_WIDTH, config.CAMERA_HEIGHT])
         frame_center = np.array([config.CAMERA_WIDTH // 2, config.CAMERA_HEIGHT // 2])
-        distance_from_center = np.linalg.norm(face_center - frame_center)
+        distance_from_center = np.linalg.norm(face_center_px - frame_center)
         
         # Very increased tolerance for face position
         if distance_from_center > config.CAMERA_WIDTH * 0.8:  # Increased to 80% of frame width
@@ -182,10 +187,14 @@ class EnhancedFaceGestureDataCollector:
                     # Check specific issues
                     left_eye = landmarks[33]
                     right_eye = landmarks[263]
-                    eye_distance = np.linalg.norm(left_eye[:2] - right_eye[:2])
+                    left_eye_px = left_eye[:2] * np.array([config.CAMERA_WIDTH, config.CAMERA_HEIGHT])
+                    right_eye_px = right_eye[:2] * np.array([config.CAMERA_WIDTH, config.CAMERA_HEIGHT])
+                    eye_distance = np.linalg.norm(left_eye_px - right_eye_px)
+                    
                     face_center = np.mean(landmarks[:, :2], axis=0)
+                    face_center_px = face_center * np.array([config.CAMERA_WIDTH, config.CAMERA_HEIGHT])
                     frame_center = np.array([config.CAMERA_WIDTH // 2, config.CAMERA_HEIGHT // 2])
-                    distance_from_center = np.linalg.norm(face_center - frame_center)
+                    distance_from_center = np.linalg.norm(face_center_px - frame_center)
                     
                     cv2.putText(frame, f"Eye distance: {eye_distance:.1f} (min: 10)", (10, 60), 
                               cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 1)

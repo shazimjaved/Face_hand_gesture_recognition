@@ -133,7 +133,7 @@ class EnhancedFaceGestureModel:
         
         # Feature extraction branch
         # Extract key facial features first
-        feature_input = layers.Lambda(lambda x: tf.reshape(x, (-1, 468 * 3)))(inputs)
+        feature_input = layers.Flatten()(inputs)
         
         # Dense feature extraction with skip connections
         x1 = layers.Dense(256, activation='relu')(feature_input)
@@ -358,12 +358,12 @@ class EnhancedFaceGestureModel:
         if self.model is None:
             raise ValueError("Model not loaded. Call load_model() first.")
         
-        # Ensure correct shape
-        if landmarks.ndim == 1:
-            landmarks = landmarks.reshape(1, -1)
-        elif landmarks.ndim == 2 and landmarks.shape[1] != 3:
-            # Flatten if needed
-            landmarks = landmarks.reshape(1, -1)
+        # Ensure correct shape - model expects (batch, 468, 3)
+        if landmarks.ndim == 2:
+            landmarks = np.expand_dims(landmarks, axis=0)  # (468, 3) -> (1, 468, 3)
+        elif landmarks.ndim == 1:
+            num_points = len(landmarks) // 3
+            landmarks = landmarks.reshape(1, num_points, 3)
         
         # Fast prediction with minimal overhead
         predictions = self.model.predict(landmarks, verbose=0)
@@ -403,7 +403,7 @@ class EnhancedFaceGestureModel:
     
     def load_model(self, filepath: str) -> None:
         """Load a trained model"""
-        self.model = tf.keras.models.load_model(filepath)
+        self.model = tf.keras.models.load_model(filepath, safe_mode=False)
         print(f"Enhanced face gesture model loaded from {filepath}")
     
     def get_model_summary(self) -> str:

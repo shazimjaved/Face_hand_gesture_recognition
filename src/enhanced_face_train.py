@@ -22,7 +22,7 @@ class EnhancedFaceTrainer:
     Enhanced face gesture recognition trainer with advanced techniques
     """
     
-    def __init__(self, data_dir: str = "face_data", 
+    def __init__(self, data_dir: str = "enhanced_face_data", 
                  processed_data_dir: str = "processed_face_data",
                  model_save_dir: str = "enhanced_face_models"):
         """
@@ -41,7 +41,7 @@ class EnhancedFaceTrainer:
         self.model_save_dir.mkdir(exist_ok=True)
         
         # Initialize preprocessor
-        self.preprocessor = FaceGesturePreprocessor()
+        self.preprocessor = FaceGesturePreprocessor(data_dir=str(self.data_dir))
         
         # Training parameters
         self.batch_size = 32
@@ -85,7 +85,10 @@ class EnhancedFaceTrainer:
         else:
             print("Processing raw data...")
             # Load and preprocess raw data
-            X, y, class_names = self.preprocessor.load_data(self.data_dir)
+            self.preprocessor.load_data()
+            X = self.preprocessor.X
+            y = self.preprocessor.y
+            class_names = self.preprocessor.gesture_names
             
             # Enhanced data preprocessing
             X_processed = self.enhanced_preprocessing(X)
@@ -135,16 +138,20 @@ class EnhancedFaceTrainer:
         Enhanced preprocessing with better normalization and feature extraction
         
         Args:
-            X: Raw landmark data
+            X: Raw landmark data (flattened)
             
         Returns:
-            Preprocessed landmark data
+            Preprocessed landmark data of shape (N, 468, 3)
         """
         print("Applying enhanced preprocessing...")
         
         processed_data = []
         
-        for landmarks in X:
+        for landmarks_flat in X:
+            # Reshape back to (N, 3)
+            num_points = len(landmarks_flat) // 3
+            landmarks = landmarks_flat.reshape((num_points, 3))
+            
             # Ensure correct shape
             if landmarks.shape == (478, 3):
                 landmarks = landmarks[:468, :]  # Use standard 468 landmarks
@@ -236,7 +243,7 @@ class EnhancedFaceTrainer:
         Apply single augmentation to landmarks
         
         Args:
-            landmarks: Input landmarks
+            landmarks: Input landmarks (shape N, 3)
             
         Returns:
             Augmented landmarks

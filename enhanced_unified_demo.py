@@ -808,6 +808,14 @@ class EnhancedUnifiedGestureRecognition:
         print("  'd' - Toggle debug mode")
         print("  'c' - Toggle confidence bars")
         print("  's' - Toggle FPS display")
+        print("  'r' - Toggle video recording")
+        
+        # Video recording setup
+        self.video_writer = None
+        self.is_recording = True  # Start recording by default
+        output_dir = Path("output")
+        output_dir.mkdir(exist_ok=True)
+        self.video_output_path = str(output_dir / "output.mp4")
         
         try:
             while True:
@@ -820,6 +828,14 @@ class EnhancedUnifiedGestureRecognition:
                 
                 # Flip frame horizontally for mirror effect
                 frame = cv2.flip(frame, 1)
+                
+                # Initialize video writer after measuring actual FPS (defer until we have data)
+                if self.video_writer is None and self.is_recording and self.current_fps > 0:
+                    h, w = frame.shape[:2]
+                    fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+                    actual_fps = max(self.current_fps, 8)  # minimum 8 FPS
+                    self.video_writer = cv2.VideoWriter(self.video_output_path, fourcc, float(actual_fps), (w, h))
+                    print(f"Recording video to: {self.video_output_path} at {actual_fps} FPS")
                 
                 # Detect hand landmarks
                 hand_landmarks = None
@@ -850,6 +866,16 @@ class EnhancedUnifiedGestureRecognition:
                 frame_time = time.time() - frame_start_time
                 self.frame_times.append(frame_time)
                 
+                # Write frame to video if recording
+                if self.is_recording and self.video_writer is not None:
+                    self.video_writer.write(frame)
+                
+                # Show recording indicator
+                if self.is_recording:
+                    cv2.circle(frame, (frame.shape[1] - 30, 30), 10, (0, 0, 255), -1)
+                    cv2.putText(frame, "REC", (frame.shape[1] - 70, 35),
+                              cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
+                
                 # Show frame
                 cv2.imshow('Enhanced Unified Gesture Recognition', frame)
                 
@@ -872,6 +898,14 @@ class EnhancedUnifiedGestureRecognition:
                 elif key == ord('s'):
                     self.show_fps = not self.show_fps
                     print(f"FPS display: {'ON' if self.show_fps else 'OFF'}")
+                elif key == ord('r'):
+                    self.is_recording = not self.is_recording
+                    if self.is_recording and self.video_writer is None:
+                        h, w = frame.shape[:2]
+                        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+                        actual_fps = max(self.current_fps, 8)
+                        self.video_writer = cv2.VideoWriter(self.video_output_path, fourcc, float(actual_fps), (w, h))
+                    print(f"Recording: {'ON' if self.is_recording else 'OFF'}")
         
         except KeyboardInterrupt:
             print("\nDemo interrupted by user.")
@@ -882,6 +916,9 @@ class EnhancedUnifiedGestureRecognition:
     
     def _cleanup(self):
         """Clean up resources"""
+        if hasattr(self, 'video_writer') and self.video_writer is not None:
+            self.video_writer.release()
+            print(f"Video saved to: {self.video_output_path}")
         if self.cap is not None:
             self.cap.release()
         cv2.destroyAllWindows()

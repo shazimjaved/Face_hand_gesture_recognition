@@ -151,7 +151,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Contact
 
-- **GitHub**: [@shazimjaved](https://github.com/Asadrammy)
+- **GitHub**: [@shazimjaved](https://github.com/shazimjaved)
 - **Repository**: [Face_hand_gesture_recognition](https://github.com/shazimjaved/Face_hand_gesture_recognition.git)
 
 ## 📈 Performance Metrics
